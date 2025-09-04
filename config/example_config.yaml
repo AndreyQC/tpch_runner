@@ -1,0 +1,11 @@
+database:
+  host: "host"
+  port: 5432
+  dbname: "tpch_test"
+  user: "user"
+  password: "crypto__ENVOS_CRYPTO_01__gAAAAABouXOwAuBISdd-P12pxB-edLs0UxdZ2yi3cgMc9ImKH3JWy5IqwHjiGVk4LGc2C_Xf_ucB11173pNTSvwnRA87CEMgjNtX4RfBJa23kELVfpoSgEU="
+
+scripts_dir: "./tpch_scripts"
+output_dir: "./output"
+
+

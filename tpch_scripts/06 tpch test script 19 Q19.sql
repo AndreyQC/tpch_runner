@@ -1,0 +1,44 @@
+-- $ID$
+-- TPC-H/TPC-R Discounted Revenue Query (Q19)
+-- Functional Query Definition
+-- Approved February 1998
+SELECT
+    SUM(l_extendedprice * (1 - l_discount)) AS revenue
+FROM
+    tcph_test.lineitem,
+    tcph_test.part
+WHERE
+    p_partkey = l_partkey
+    AND (
+        (
+            p_brand = 'Brand#12'
+                AND l_quantity >= 1
+                AND l_quantity <= 11
+                AND p_size BETWEEN 1 AND 5
+                AND l_shipmode IN (
+                    'AIR', 'AIR REG'
+                )
+                    AND l_shipinstruct = 'DELIVER IN PERSON'
+        )
+        OR (
+            p_brand = 'Brand#23'
+                AND l_quantity >= 10
+                AND l_quantity <= 20
+                AND p_size BETWEEN 1 AND 10
+                AND l_shipmode IN (
+                    'AIR', 'AIR REG'
+                )
+                    AND l_shipinstruct = 'DELIVER IN PERSON'
+        )
+        OR (
+            p_brand = 'Brand#34'
+                AND l_quantity >= 20
+                AND l_quantity <= 30
+                AND p_size BETWEEN 1 AND 15
+                AND l_shipmode IN (
+                    'AIR', 'AIR REG'
+                )
+                    AND l_shipinstruct = 'DELIVER IN PERSON'
+        )
+    );
+

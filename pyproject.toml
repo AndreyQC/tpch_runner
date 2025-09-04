@@ -1,0 +1,52 @@
+[project]
+name = "greenplum-tpch-runner"
+version = "0.1.0"
+description = "CLI для запуска TPCH SQL-скриптов на Greenplum с логированием и отчётами"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Andrey Potapov", email = "Andey.Potapov@reksoft.com" }
+]
+license = "MIT"
+dependencies = [
+  "typer>=0.12.0",
+  "psycopg2>=2.9.9",
+  "loguru>=0.7.2",
+  "PyYAML>=6.0.1",
+  "pandas>=2.2.0",
+  "cryptography>=45.0.7",
+]
+
+[project.urls]
+homepage = "https://github.com/AndreyQC/tpch_runner"
+repository = "https://github.com/AndreyQC/tpch_runner"
+
+[project.scripts]
+greenplum_tpch_runner = "greenplum_tpch_runner.cli:app"
+
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["greenplum_tpch_runner", "common"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["tests/*", "tpch_scripts/*", "config/*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "UP"]
+ignore = []
+exclude = [".venv", ".git", "dist", "build"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+
